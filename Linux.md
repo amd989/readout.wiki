@@ -8,11 +8,29 @@ D-Bus. The MCP server for AI assistants works there too.
 
 ## Running it
 
-Get a tarball from the [GitHub releases](https://github.com/amd989/readout/releases) (or build
-one with `./publish-linux.sh`), unpack it and start `readout/Readout`. It's self-contained (no
-.NET install); the machine needs GTK 4.12 or later (`libgtk-4-1`) and, for the meter, BlueZ
-running with a powered Bluetooth LE adapter. BlueZ's default policy lets any local user scan
-and connect, so nothing needs root.
+On Debian 13 (trixie) or Fedora, install it from packages.alejandro.md:
+
+```bash
+curl -fsSL https://packages.alejandro.md/setup.sh | sudo sh
+```
+
+```bash
+sudo apt install readout
+```
+
+(`sudo dnf install readout` on Fedora.) The package puts the app in `/usr/lib/readout`,
+`readout` on the path and an entry in the app menu, and pulls in GTK 4 and BlueZ. Debian 12
+(bookworm) has GTK 4.8, older than the 4.12 the backend needs, so the repository has no
+Readout for it.
+
+Elsewhere, get a tarball from the [GitHub releases](https://github.com/amd989/readout/releases)
+(or build one with `./publish-linux.sh`), unpack it and start `readout/Readout`. It's
+self-contained (no .NET install); the machine needs GTK 4.12 or later (`libgtk-4-1`), ICU and
+OpenSSL 3. The packages come from the same build through `./package-linux.sh`.
+
+For the meter, BlueZ has to be running with a powered Bluetooth LE adapter
+(`sudo systemctl enable --now bluetooth`). BlueZ's default policy lets any local user scan
+and connect, so nothing needs root or the `bluetooth` group.
 
 `READOUT_FAKE_BLE=1` uses the simulated meter, and **Try the demo meter** works as everywhere
 else.
